@@ -2,20 +2,155 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>404 Not Found</title>
-    <!-- Auto-redirect after 5 seconds -->
-    <meta http-equiv="refresh" content="5;url=/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .error-message {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .error-description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .redirect-info {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px 5px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>404 Page Not Found</h1>
-    <p>Make Sure you configured your site correctly.</p>
-    <p>Redirecting to home page in 5 seconds...</p>
-    
+    <div class="container">
+        <div class="error-code">404</div>
+        <h1 class="error-message">Page Not Found</h1>
+        <p class="error-description">
+            Sorry! The page you're looking for doesn't exist or has been moved.
+        </p>
+        <div class="redirect-info">
+            <p>You will be redirected to the home page in <span id="countdown">10</span> seconds...</p>
+        </div>
+        <div class="button-group">
+            <a href="/" class="btn btn-primary">Go to Home</a>
+            <button onclick="window.history.back()" class="btn btn-secondary">Go Back</button>
+        </div>
+    </div>
+
     <script>
-        // Fallback JavaScript redirect if meta refresh doesn't work
-        setTimeout(function() {
+        // Auto-redirect to home page after 10 seconds
+        let secondsRemaining = 10;
+        const countdownElement = document.getElementById('countdown');
+        
+        const redirectTimer = setInterval(function() {
+            secondsRemaining--;
+            countdownElement.textContent = secondsRemaining;
+            
+            if (secondsRemaining <= 0) {
+                clearInterval(redirectTimer);
+                redirectToHome();
+            }
+        }, 1000);
+        
+        function redirectToHome() {
+            // Redirect to home page
             window.location.href = '/';
-        }, 5000);
+        }
+        
+        // Optional: Redirect if user navigates directly to 404.html
+        if (window.location.pathname === '/404.html' || window.location.pathname.endsWith('/404.html')) {
+            // User is on the 404 page - set up auto-redirect
+            console.log('404 page loaded. Auto-redirect will occur in 10 seconds.');
+        }
     </script>
 </body>
 </html>
